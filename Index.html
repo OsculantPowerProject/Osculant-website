@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osculant Power Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a1a;
+            color: #e0e0e0;
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        .glass-card {
+            background: rgba(16, 16, 32, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title {
+            background: -webkit-linear-gradient(45deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glowing-border {
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        .glowing-border::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -2px;
+            border-radius: inherit;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+         /* Custom scrollbar for a more modern look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-black/30 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 2C6.477 2 2 6.477 2 12a10 10 0 0 1 10-10z"/></svg>
+                    <span class="text-xl font-bold text-white">Osculant Power Project</span>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#mission" class="text-gray-300 hover:text-white transition-colors duration-300">Mission</a>
+                    <a href="#galaxy" class="text-gray-300 hover:text-white transition-colors duration-300">Galaxy</a>
+                    <a href="#kickstarter" class="text-gray-300 hover:text-white transition-colors duration-300">Kickstarter</a>
+                    <a href="#narrative" class="text-gray-300 hover:text-white transition-colors duration-300">Narrative</a>
+                    <a href="#llm" class="text-gray-300 hover:text-white transition-colors duration-300">LLM Tool</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#mission" class="block py-2 text-gray-300 hover:text-white transition-colors duration-300">Mission</a>
+            <a href="#galaxy" class="block py-2 text-gray-300 hover:text-white transition-colors duration-300">Galaxy</a>
+            <a href="#kickstarter" class="block py-2 text-gray-300 hover:text-white transition-colors duration-300">Kickstarter</a>
+            <a href="#narrative" class="block py-2 text-gray-300 hover:text-white transition-colors duration-300">Narrative</a>
+            <a href="#llm" class="block py-2 text-gray-300 hover:text-white transition-colors duration-300">LLM Tool</a>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+            <canvas id="hero-canvas"></canvas>
+            <div class="relative z-10 p-6">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4">
+                    Empowering Futures. Building Solutions.
+                </h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8">
+                    We use novel solutions to empower individuals and groups, fostering consciousness, competence, and public benefit in a new digital world.
+                </p>
+                <a href="#galaxy" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 duration-300 ease-in-out">
+                    Explore the Galaxy
+                </a>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section id="mission" class="py-20 sm:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold section-title">Our Mission and Vision</h2>
+                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Achieving positive outcomes through a framework of core values and integral thinking.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-500/10 text-blue-400 rounded-full flex items-center justify-center">
+                                <!-- Icon: Brain -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l1.293-1.293a1 1 0 011.414 0l.293.293a1 1 0 010 1.414L11 7m0 0l-1 1m1-1v5.5a2.5 2.5 0 01-5 0V7m0 0a2.5 2.5 0 015 0V7m0 0l1 1m-1-1v5.5a2.5 2.5 0 005 0V7"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Foster Consciousness & Competence</h3>
+                                <p class="text-gray-400 mt-1">Elevating awareness and skill to navigate complex challenges effectively.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-purple-500/10 text-purple-400 rounded-full flex items-center justify-center">
+                                <!-- Icon: Scale -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Embed Strong Values & Skeptical Beliefs</h3>
+                                <p class="text-gray-400 mt-1">Building on a foundation of integrity while rigorously questioning assumptions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center">
+                                <!-- Icon: Globe -->
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h8a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.8 11.25a2.25 2.25 0 000 4.5m8.4 0a2.25 2.25 0 000-4.5M3 15h18M3 19h18"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Deliver Public Benefit</h3>
+                                <p class="text-gray-400 mt-1">Creating transparent, replicable solutions that contribute to collective well-being.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-white mb-4">A New Architecture for Abundance</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            We are entering a new world called cyberspace, a realm with drastically different characteristics from the physical world. Understanding these differences creates opportunities to build in an economic landscape that transcends zero-sum limitations.
+                            <br><br>
+                            This new architecture allows us to communicate, collaborate, and build in ways that generate unprecedented abundance, spilling over from the digital to the physical world and enlarging our economy by orders of magnitude. We are on the cusp of a transformation facilitated by the very tools we are building.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galaxy of Artifacts Section -->
+        <section id="galaxy" class="py-20 sm:py-32 bg-black/20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold section-title">Galaxy of Artifacts</h2>
+                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">A growing ecosystem of projects, tools, and ideas designed to empower and inspire.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Artifact Card 1 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-semibold text-white mb-3">AI Narrative Builder</h3>
+                        <p class="text-gray-400 flex-grow mb-4">Leverage large language models to articulate your vision, mission, and the story of your project, just as we have.</p>
+                        <a href="#llm" class="text-blue-400 hover:text-blue-300 font-semibold mt-auto">Access Tool &rarr;</a>
+                    </div>
+                    <!-- Artifact Card 2 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col hover:border-purple-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-semibold text-white mb-3">Open Source Replicator</h3>
+                        <p class="text-gray-400 flex-grow mb-4">Access the complete narrative and codebase for our projects, enabling you to replicate or adapt our work for your own ventures.</p>
+                        <a href="#narrative" class="text-purple-400 hover:text-purple-300 font-semibold mt-auto">View Genesis Narrative &rarr;</a>
+                    </div>
+                    <!-- Artifact Card 3 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col hover:border-green-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-semibold text-white mb-3">Value Proposition Modeler</h3>
+                        <p class="text-gray-400 flex-grow mb-4">(Coming Soon) An interactive tool to help you design initiatives with the greatest possible upside and minimal downside risk.</p>
+                        <span class="text-green-600 font-semibold mt-auto">Stay Tuned</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Kickstarter Section -->
+        <section id="kickstarter" class="py-20 sm:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold section-title">✨ Project Kickstarter</h2>
+                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Have an idea? Turn a spark of inspiration into an actionable plan. Enter your concept below to generate a mission, core features, and first steps.</p>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-4 md:p-8 space-y-6">
+                        <div class="glowing-border rounded-lg">
+                            <input type="text" id="kickstarter-prompt" class="w-full bg-gray-900 text-white rounded-lg p-4 focus:outline-none focus:ring-0 border-none" placeholder="e.g., A mobile app for local volunteer opportunities...">
+                        </div>
+                        <div class="text-center">
+                            <button id="kickstarter-submit" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 duration-300 ease-in-out flex items-center justify-center space-x-2 mx-auto">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                                <span>Generate Plan</span>
+                            </button>
+                        </div>
+                        <div id="kickstarter-response" class="pt-6 border-t border-white/10 hidden">
+                            <!-- Results will be injected here by JavaScript -->
+                        </div>
+                        <div id="kickstarter-error" class="text-red-400 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Narrative Section -->
+        <section id="narrative" class="py-20 sm:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold section-title">The Narrative</h2>
+                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">We build in the open. Our journey is our documentation, a transparent and replicable path for others to follow.</p>
+                </div>
+                <div class="max-w-4xl mx-auto bg-gray-900/50 rounded-2xl border border-gray-700 shadow-2xl overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-800/60 flex items-center justify-between border-b border-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono">/genesis/build_website.md</p>
+                    </div>
+                    <div class="p-8 text-gray-300 font-mono text-sm leading-relaxed overflow-y-auto" style="max-height: 500px;">
+                        <p class="whitespace-pre-wrap" id="narrative-content">
+<strong class="text-blue-400"># PROMPT: Genesis of the Osculant Power Project Web Presence</strong>
+
+Build a web site, starting with a landing page, for Osculant Power Project, my non-profit.
+
+Our mission is to achieve positive outcomes by using novel solutions to empower individuals and groups. The goal is to foster consciousness, competence, strong values, skeptical beliefs, integral thinking, clear goals, and public benefit.
+
+This web site is a gateway to all of my online activities and I have a set of protocols, characteristics, processes, and values that represent my efforts in the form of a self-reflective and organically self optimizing growth embodied in the Galaxy of artifacts, projects, tools, and ideas created in collaboration with users who will be presented in every case with value propositions that are designed to have the greatest possible upside potential with least downside risk.
+
+Osculant Power Project initiatives are self-demonstrative, insofar as they will be brought to life in transparent, replicable activity. As more individual projects are created and linked to this entity, there will be opportunities for users to engage by doing their own version of the same thing.
+
+To facilitate all of this, on an ongoing basis as I create things I intend to share the details of how I am doing it for anyone wishes to do the same thing. The main page of the website, which is where we are starting today, will be built with an interface that allows users to access custom versions of tools deployed via APIs that can easily be adopted by visitors.
+
+I want an inference of a large language model to be available for visitors to utilize to achieve the same things as me or other things they think of themselves and execute using the platform I am using.
+
+This prompt is an example of the kind of information I might share as a resource. As we deploy the first version of this website, I want to create the narrative of how it's being done. Osculant Power Project is a resource that will be possible to copy at any time, because it will provide this narrative which users can run on their own. They can do it in their own way or they can copy exactly what I'm doing. There are an abundance of tools right now which are increasingly available to use for free or with minimal cost. This is a non-profit organization but it does seek to empower individuals or groups to leverage technology and ideas in ways that will generate revenue including for-profit ventures.
+
+This is all about Building Solutions that work and fostering collaboration through the use of strategies that use technology in novel ways to generate value of some kind. For revenue, there will be many income streams and one of the first will be established with a kind of freemium model much many projects including Gemini itself.
+...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LLM Tool Section -->
+        <section id="llm" class="py-20 sm:py-32 bg-black/20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold section-title">✨ Your Solution Engine</h2>
+                    <p class="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">This is a freeform creative tool. Use our core engine to brainstorm, write content, analyze ideas, or build upon the plans generated by the Kickstarter. What will you create?</p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="glass-card rounded-2xl p-4 md:p-6 space-y-4">
+                        <div id="llm-response" class="min-h-[150px] p-4 bg-gray-900/50 rounded-lg text-gray-300 whitespace-pre-wrap overflow-y-auto max-h-[400px]">
+                            <p>The model's response will appear here. Try asking it to "Draft a mission statement for a project focused on community gardening."</p>
+                        </div>
+                        <div class="glowing-border rounded-lg">
+                            <textarea id="llm-prompt" rows="4" class="w-full bg-gray-900 text-white rounded-lg p-4 focus:outline-none focus:ring-0 resize-none border-none" placeholder="Enter your prompt here..."></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <button id="llm-submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 duration-300 ease-in-out flex items-center justify-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                <span>Execute</span>
+                            </button>
+                             <button id="copy-response" class="w-full sm:w-auto bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 duration-300 ease-in-out flex items-center justify-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <span id="copy-text">Copy Response</span>
+                            </button>
+                        </div>
+                        <div id="llm-error" class="text-red-400 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 border-t border-white/10">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+            <p>&copy; 2025 Osculant Power Project. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Fostering a new era of collaborative creation.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Three.js Particle Background ---
+        let scene, camera, renderer, particles;
+
+        function initThreeJS() {
+            const canvas = document.getElementById('hero-canvas');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const particleCount = 5000;
+            const positions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i++) {
+                positions[i] = (Math.random() - 0.5) * 10;
+            }
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            
+            const material = new THREE.PointsMaterial({
+                color: 0x8b5cf6,
+                size: 0.015
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.0001;
+            particles.rotation.x = time * 0.25;
+            particles.rotation.y = time * 0.5;
+
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        window.addEventListener('resize', onWindowResize, false);
+        initThreeJS();
+
+        // --- Project Kickstarter Logic ---
+        const kickstarterPrompt = document.getElementById('kickstarter-prompt');
+        const kickstarterSubmit = document.getElementById('kickstarter-submit');
+        const kickstarterResponse = document.getElementById('kickstarter-response');
+        const kickstarterError = document.getElementById('kickstarter-error');
+
+        const renderKickstarterResponse = (data) => {
+            kickstarterResponse.classList.remove('hidden');
+            kickstarterResponse.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-purple-300 mb-2">Mission Statement</h3>
+                        <p class="text-gray-300 leading-relaxed">${data.mission}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-purple-300 mb-2">Core Features</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            ${data.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-purple-300 mb-2">Value Proposition</h3>
+                        <p class="text-gray-300 leading-relaxed">${data.valueProposition}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-purple-300 mb-2">First Steps</h3>
+                         <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            ${data.firstSteps.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        };
+
+        const callKickstarterAPI = async (prompt, retries = 3, delay = 1000) => {
+            kickstarterSubmit.disabled = true;
+            kickstarterSubmit.innerHTML = `
+                <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Generating...</span>`;
+            kickstarterResponse.classList.add('hidden');
+            kickstarterResponse.innerHTML = '';
+            kickstarterError.classList.add('hidden');
+
+            const kickstarterSystemPrompt = `You are a project planning assistant. Based on the user's idea, generate a concise starter plan. You MUST respond with only a valid JSON object, with no other text or explanations before or after it. The JSON object must have the following keys: "mission" (string), "features" (an array of strings), "valueProposition" (string), and "firstSteps" (an array of strings).`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Project Idea: "${prompt}"` }] }],
+                systemInstruction: {
+                    parts: [{ text: kickstarterSystemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                }
+            };
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const jsonText = candidate.content.parts[0].text;
+                    const parsedJson = JSON.parse(jsonText);
+                    renderKickstarterResponse(parsedJson);
+                } else {
+                    throw new Error("Invalid response structure from API.");
+                }
+
+            } catch (error) {
+                console.error("Kickstarter API call failed:", error);
+                if (retries > 0) {
+                    console.log(`Retrying... (${retries} attempts left)`);
+                    await new Promise(res => setTimeout(res, delay));
+                    return callKickstarterAPI(prompt, retries - 1, delay * 2);
+                } else {
+                    kickstarterError.innerText = `Error: Failed to generate plan. ${error.message}`;
+                    kickstarterError.classList.remove('hidden');
+                }
+            } finally {
+                kickstarterSubmit.disabled = false;
+                kickstarterSubmit.innerHTML = `
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    <span>Generate Plan</span>`;
+            }
+        };
+
+        kickstarterSubmit.addEventListener('click', () => {
+            const userPrompt = kickstarterPrompt.value.trim();
+            if (userPrompt) {
+                callKickstarterAPI(userPrompt);
+            } else {
+                kickstarterError.innerText = "Please enter a project idea.";
+                kickstarterError.classList.remove('hidden');
+            }
+        });
+
+        // --- LLM Interaction Logic ---
+        const llmPrompt = document.getElementById('llm-prompt');
+        const llmSubmit = document.getElementById('llm-submit');
+        const llmResponse = document.getElementById('llm-response');
+        const llmError = document.getElementById('llm-error');
+        const copyButton = document.getElementById('copy-response');
+        const copyButtonText = document.getElementById('copy-text');
+
+        // Note: In a real-world scenario, the API key would be handled securely on a server.
+        // For this self-contained file, it's an empty string for the environment to handle.
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        const systemPrompt = `You are a solution-building assistant for the Osculant Power Project. Your purpose is to help users brainstorm and articulate novel solutions to empower individuals and groups. Frame your responses to encourage integral thinking, clear goals, and public benefit. Be creative, analytical, and supportive. Focus on generating actionable ideas and strategies.`;
+
+        const callGeminiAPI = async (prompt, retries = 3, delay = 1000) => {
+            llmSubmit.disabled = true;
+            llmSubmit.innerHTML = `
+                <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Generating...</span>`;
+            llmResponse.innerHTML = '<p>Thinking...</p>';
+            llmError.classList.add('hidden');
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    llmResponse.innerText = candidate.content.parts[0].text;
+                } else {
+                    throw new Error("Invalid response structure from API.");
+                }
+
+            } catch (error) {
+                console.error("API call failed:", error);
+                if (retries > 0) {
+                    console.log(`Retrying... (${retries} attempts left)`);
+                    await new Promise(res => setTimeout(res, delay));
+                    return callGeminiAPI(prompt, retries - 1, delay * 2); // Exponential backoff
+                } else {
+                    llmResponse.innerHTML = '<p>Sorry, something went wrong. Please try again.</p>';
+                    llmError.innerText = `Error: ${error.message}`;
+                    llmError.classList.remove('hidden');
+                }
+            } finally {
+                llmSubmit.disabled = false;
+                llmSubmit.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>Execute</span>`;
+            }
+        };
+
+        llmSubmit.addEventListener('click', () => {
+            const userPrompt = llmPrompt.value.trim();
+            if (userPrompt) {
+                callGeminiAPI(userPrompt);
+            } else {
+                llmError.innerText = "Please enter a prompt.";
+                llmError.classList.remove('hidden');
+            }
+        });
+
+        copyButton.addEventListener('click', () => {
+            const textToCopy = llmResponse.innerText;
+            if (textToCopy) {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textToCopy;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                try {
+                    document.execCommand('copy');
+                    copyButtonText.innerText = 'Copied!';
+                    setTimeout(() => {
+                        copyButtonText.innerText = 'Copy Response';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                    copyButtonText.innerText = 'Copy Failed';
+                     setTimeout(() => {
+                        copyButtonText.innerText = 'Copy Response';
+                    }, 2000);
+                }
+                document.body.removeChild(tempTextArea);
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
